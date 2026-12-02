@@ -1,18 +1,17 @@
 name: Build xdewx TVBox
 
 on:
-  schedule:
-    - cron: 59 6 * * *
   workflow_dispatch:
     inputs:
       rebuild:
         description: '忽略构建记录以重新构建'
         required: false
         type: boolean
-      donotpublish:
-        description: '构建后不提交发布新版'
+      publish:
+        description: '将 APK 发布到 Releases（默认仅保存 Actions 构建产物）'
         required: false
         type: boolean
+        default: false
 
 jobs:
   build:
@@ -163,13 +162,9 @@ jobs:
           name: ${{ matrix.userName }}-${{ matrix.repoName }}
           path: |
             TVBoxOSC/apk/*
-      - name: Whether Or Not to Publish
-        if: ${{ inputs.donotpublish && env.commit }}
-        run: |
-          echo "commit=" >> $GITHUB_ENV
       - name: Release and Upload Assets
         uses: ncipollo/release-action@v1
-        if: ${{ env.commit }}
+        if: ${{ env.commit && inputs.publish }}
         with:
           name: ${{ env.tag }}
           tag: ${{ env.tag }}

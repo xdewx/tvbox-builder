@@ -36,7 +36,8 @@ flowchart LR
   [`original-20220718-e8c12d2`](https://github.com/xdewx/tvbox/tree/original-20220718-e8c12d2)
   标签中。[源码同步说明](https://github.com/xdewx/tvbox/blob/main/UPSTREAM.md)
   说明如何通过待审 PR 引入 q215613905 的更新。
-- 构建任务检查 `xdewx/tvbox/main`，按提交号检出源码，并使用 `tvbox-<提交号>`
-  作为发布标签；不会写入 builder 的 `master`。
+- 在 Actions 中手动运行 `Build xdewx TVBox`。任务检查 `xdewx/tvbox/main`，
+  按提交号检出源码。默认仅保存构建产物；勾选 `publish` 才会使用
+  `tvbox-<提交号>` 标签发布到 Releases。任务不会写入 builder 的 `master`。
 - 合入 [j4Uq/TVBoxOSC](https://github.com/j4Uq/TVBoxOSC) 的构建流程更新前应审查差异。
   可在 [j4Uq 的 Fork 列表](https://github.com/j4Uq/TVBoxOSC/forks)查看其他打包仓库。
