@@ -17,6 +17,37 @@ flowchart LR
     builder --> apk["xdewx TVBox APK"]
 ```
 
+## Git 提交祖先关系
+
+下图是 2026-12-02 的提交快照。箭头表示**祖先 → 后代**，中间提交已省略；
+除标明的单个自有提交外，不表示两个节点是直接相邻的父子提交。
+
+```mermaid
+flowchart LR
+    subgraph app_history[应用源码提交链]
+        old["e8c12d2<br/>原版标签 / xdewx 旧 main"]
+        common["0377c2d<br/>llazyl 与 q215613905 的共同祖先"]
+        ll["9d41bf6<br/>llazyl/main"]
+        q["89ec1b7<br/>q215613905/main"]
+        taka["258a5fe<br/>takagen99/main"]
+        own["196768a<br/>xdewx/tvbox/main"]
+        old -->|中间提交省略| common
+        old -->|独立演进| taka
+        common -->|独立演进| ll
+        common -->|独立演进| q
+        q -->|快进后新增同步配置| own
+    end
+    subgraph builder_history[构建仓库提交链]
+        j4head["4d3cbb3<br/>j4Uq/master 共同提交"]
+        ownbuilder["7482d1a<br/>xdewx/tvbox-builder/master"]
+        j4head -->|自有构建与文档提交| ownbuilder
+    end
+```
+
+`xdewx/tvbox` 的旧 `main` 是 q215613905 的祖先，所以当时可以执行 `--ff-only`
+快进。两仓库现在各自演进，后续通过 PR 审查合入。GitHub 的 fork 父仓库
+与 Git 提交祖先是两种不同的关系。
+
 | 仓库 | 关系或用途 | 是否 404 | Star 数 |
 | --- | --- | --- | --- |
 | [xdewx/tvbox](https://github.com/xdewx/tvbox) | 自定义应用源码 | 否 | ![Stars](https://img.shields.io/github/stars/xdewx/tvbox?label=stars) |
