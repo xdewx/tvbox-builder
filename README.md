@@ -3,7 +3,8 @@
 本仓库从 [xdewx/tvbox 的 `custom` 分支](https://github.com/xdewx/tvbox/tree/custom)
 拉取源码并构建 APK。
 它 fork 自 [j4Uq/TVBoxOSC](https://github.com/j4Uq/TVBoxOSC)；应用源码在
-`xdewx/tvbox` 维护，这里维护构建与发布流程。
+`xdewx/tvbox` 维护，这里维护构建与发布流程。默认分支 `custom` 保存自用构建配置；
+`master` 只跟踪 j4Uq 的同名分支。
 
 ## 仓库关系
 
@@ -16,8 +17,12 @@ flowchart LR
     legacy -.->|自有提交迁入| custom["xdewx/tvbox:custom<br/>定制源码"]
     app -->|审查后合并上游更新| custom
     j4["j4Uq/TVBoxOSC<br/>构建流程上游"] -->|GitHub fork| builder["xdewx/tvbox-builder"]
-    custom -->|按提交号检出| builder
-    builder --> apk["xdewx TVBox APK"]
+    builder --> bm["master<br/>上游跟踪分支"]
+    builder --> bc["custom<br/>默认构建分支"]
+    j4 -->|Sync fork| bm
+    bm -->|审查后合并| bc
+    custom -->|按提交号检出| bc
+    bc --> apk["xdewx TVBox APK"]
 ```
 
 ## Git 提交祖先关系
@@ -45,14 +50,16 @@ flowchart LR
     end
     subgraph builder_history[构建仓库提交链]
         j4head["4d3cbb3<br/>j4Uq/master 共同提交"]
-        ownbuilder["1869dbb<br/>builder 迁移前 master"]
+        ownbuilder["68e306b<br/>builder 迁移前 master / 新 custom 祖先"]
         j4head -->|自有构建与文档提交| ownbuilder
     end
 ```
 
 旧仓库的 `main` 继承了 q215613905 的源码提交，因此自有提交可以原样迁到
 新 fork 的 `custom`。新 fork 的 `main` 独立跟踪 q215613905，`custom` 经 PR
-合入更新。GitHub 的 fork 父仓库与 Git 提交祖先是两种不同的关系。
+合入更新。builder 的旧 `master` 也是 j4Uq 的后代；迁移后自有提交保留在
+`custom`，新 `master` 从 j4Uq 当前提交创建。GitHub 的 fork 父仓库与 Git
+提交祖先是两种不同的关系。
 
 | 仓库 | 关系或用途 | 是否 404 | Star 数 |
 | --- | --- | --- | --- |
@@ -62,7 +69,7 @@ flowchart LR
 | [llazyl/TVBox](https://github.com/llazyl/TVBox) | q215613905 的 GitHub fork 父仓库 | 否 | ![Stars](https://img.shields.io/github/stars/llazyl/TVBox?label=stars) |
 | [takagen99/Box](https://github.com/takagen99/Box) | 另一套应用源码；本仓库不构建 | 否 | ![Stars](https://img.shields.io/github/stars/takagen99/Box?label=stars) |
 | [j4Uq/TVBoxOSC](https://github.com/j4Uq/TVBoxOSC) | 构建流程上游 | 否 | ![Stars](https://img.shields.io/github/stars/j4Uq/TVBoxOSC?label=stars) |
-| [xdewx/tvbox-builder](https://github.com/xdewx/tvbox-builder) | 当前构建仓库 | 否 | ![Stars](https://img.shields.io/github/stars/xdewx/tvbox-builder?label=stars) |
+| [xdewx/tvbox-builder](https://github.com/xdewx/tvbox-builder) | `master` 跟踪 j4Uq；默认 `custom` 构建 tvbox/custom | 否 | ![Stars](https://img.shields.io/github/stars/xdewx/tvbox-builder?label=stars) |
 | [CatVodTVOfficial/TVBoxOSC](https://github.com/CatVodTVOfficial/TVBoxOSC) | 旧仓库的 fork 父仓库 | 是，当前无法访问 | — |
 
 可访问状态检查于 2026-12-02；Star 徽标显示实时数值。404 不能单独证明仓库被删除、
@@ -76,16 +83,16 @@ flowchart LR
   [`main` 分支](https://github.com/xdewx/tvbox/tree/main)，确认分支后使用
   **Sync fork → Update branch** 跟踪 q215613905，再从 `main` 向 `custom`
   提 PR，审查后合入。
-- 要更新本仓库的打包流程，打开
-  [Actions · Propose builder upstream updates](https://github.com/xdewx/tvbox-builder/actions/workflows/propose-upstream.yml)，
-  点击 **Run workflow**。工作流每周也会检查 j4Uq 的新提交；有更新时只创建待审 PR，
-  不自动合并或强推 `master`。
-- 本仓库页面的 **Sync fork** 按钮指向 j4Uq。正常的 **Update branch** 会合入上游提交，
-  有冲突时 GitHub 会要求通过 PR 解决。为保留自定义构建逻辑，建议使用上面的 PR 入口，
-  合并前检查构建来源是否仍为 `xdewx/tvbox`、发布是否仍需手动勾选，以及是否引入强推。
+- 要更新打包流程，先打开本仓库的 [`master` 分支](https://github.com/xdewx/tvbox-builder/tree/master)，
+  确认分支选择器显示 `master`，再点击 **Sync fork → Update branch**。
+  仓库首页默认显示 `custom`，不要在该页面直接同步，也不要使用 **Discard commits**。
+  同步 `master` 后，打开[比较页面](https://github.com/xdewx/tvbox-builder/compare/custom...master)，
+  创建以 `custom` 为 base、`master` 为 compare 的 PR。
+  合并前检查构建来源仍为 `xdewx/tvbox/custom`、发布仍需手动勾选，
+  以及工作流权限和构建行为。
 - 在 Actions 中手动运行 `Build xdewx TVBox`。任务检查 `xdewx/tvbox/custom`，
   按提交号检出源码。默认仅保存构建产物；勾选 `publish` 才会使用
   `tvbox-<提交号>` 标签发布到 Releases。任务不会写入 builder 的 `master`。
-- 当前 `master` 尚无分支保护规则；同步工作流不会覆盖已有提交，但不能阻止有写权限的人
+- 当前两个分支尚无分支保护规则；正常同步和合并保留提交历史，但不能阻止有写权限的人
   手动强推或删除分支。可在 [j4Uq 的 Fork 列表](https://github.com/j4Uq/TVBoxOSC/forks)
   查看其他打包仓库。
