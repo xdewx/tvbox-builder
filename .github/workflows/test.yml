@@ -22,7 +22,7 @@ jobs:
         include:
           - userName: xdewx
             repoName: tvbox
-            branchName: main
+            branchName: custom
     steps:
       - name: Checkout
         uses: actions/checkout@v7
