@@ -67,8 +67,16 @@ flowchart LR
   [`original-20220718-e8c12d2`](https://github.com/xdewx/tvbox/tree/original-20220718-e8c12d2)
   标签中。[源码同步说明](https://github.com/xdewx/tvbox/blob/main/UPSTREAM.md)
   说明如何通过待审 PR 引入 q215613905 的更新。
+- 要更新本仓库的打包流程，打开
+  [Actions · Propose builder upstream updates](https://github.com/xdewx/tvbox-builder/actions/workflows/propose-upstream.yml)，
+  点击 **Run workflow**。工作流每周也会检查 j4Uq 的新提交；有更新时只创建待审 PR，
+  不自动合并或强推 `master`。
+- 本仓库页面的 **Sync fork** 按钮指向 j4Uq。正常的 **Update branch** 会合入上游提交，
+  有冲突时 GitHub 会要求通过 PR 解决。为保留自定义构建逻辑，建议使用上面的 PR 入口，
+  合并前检查构建来源是否仍为 `xdewx/tvbox`、发布是否仍需手动勾选，以及是否引入强推。
 - 在 Actions 中手动运行 `Build xdewx TVBox`。任务检查 `xdewx/tvbox/main`，
   按提交号检出源码。默认仅保存构建产物；勾选 `publish` 才会使用
   `tvbox-<提交号>` 标签发布到 Releases。任务不会写入 builder 的 `master`。
-- 合入 [j4Uq/TVBoxOSC](https://github.com/j4Uq/TVBoxOSC) 的构建流程更新前应审查差异。
-  可在 [j4Uq 的 Fork 列表](https://github.com/j4Uq/TVBoxOSC/forks)查看其他打包仓库。
+- 当前 `master` 尚无分支保护规则；同步工作流不会覆盖已有提交，但不能阻止有写权限的人
+  手动强推或删除分支。可在 [j4Uq 的 Fork 列表](https://github.com/j4Uq/TVBoxOSC/forks)
+  查看其他打包仓库。
