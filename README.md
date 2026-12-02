@@ -72,8 +72,10 @@ flowchart LR
 
 - 旧仓库将 2022 年的原版提交保存在
   [`original-20220718-e8c12d2`](https://github.com/xdewx/tvbox-legacy/tree/original-20220718-e8c12d2)
-  标签中。新仓库的 `main` 使用原生 **Sync fork → Update branch** 跟踪
-  q215613905；再从 `main` 向 `custom` 提 PR，审查后合入。
+  标签中。新仓库默认显示 `custom`；同步源码时先切换到
+  [`main` 分支](https://github.com/xdewx/tvbox/tree/main)，确认分支后使用
+  **Sync fork → Update branch** 跟踪 q215613905，再从 `main` 向 `custom`
+  提 PR，审查后合入。
 - 要更新本仓库的打包流程，打开
   [Actions · Propose builder upstream updates](https://github.com/xdewx/tvbox-builder/actions/workflows/propose-upstream.yml)，
   点击 **Run workflow**。工作流每周也会检查 j4Uq 的新提交；有更新时只创建待审 PR，
